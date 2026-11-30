@@ -7,7 +7,7 @@ const DUR = {
   bellavista: 23, solea: 21, aurasync: 35, royalty: 21, "diamond-rain": 13, "sketch-to-ring": 29,
   bride: 35, "craft-to-love": 43, "made-by-hand": 60, "shoot-days": 60,
   mia: 13, "ring-guide": 17, natalie: 11, eleanor: 17,
-  "three-points": 136, "lb-beauty": 54, "kevin-intro": 40, lidor: 151, tomorrow: 236, "two-am": 30,
+  "three-points": 136, "bulgaryo-film": 62, "lb-beauty": 54, "kevin-intro": 40, lidor: 151, tomorrow: 236, "two-am": 30,
   "four-seasons": 18, bulgaryo: 18, retro: 52, "look-14": 52, "red-suit": 11, reel: 33, reel: 33
 };
 const fmt = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
@@ -84,16 +84,16 @@ const byId = (key, ids) => ids.map(id => { const it = S(key).items.find(([x]) =>
 const PIC = (n, cap) => ({ thumb: `assets/img/p${n}.webp`, full: `assets/photo/full/p${n}.webp`, cap });
 const TRV = (k, cap) => ({ thumb: `assets/photo/travel/thumb/${k}.webp`, full: `assets/photo/travel/${k}.webp`, cap });
 const CHAPTERS = [
-  { name: "Jewelry", line: "Campaign and product stills for Keyzar.",
-    all: [PIC(1, "Three rings on white silk"), PIC(2, "Oval ring in sunlight"), PIC(3, "Eye through the ring"), PIC(4, "Radiant hidden halo, macro"), PIC(5, "Open ring box")] },
-  { name: "Fashion", line: "Silhouette, attitude and light, composed for the editorial page.",
-    all: [...byId("fashion", ["91d6329a"]), PIC(6, "Red dress against the sky"), { thumb: "assets/photo/thumb/fashion-blazer.webp", full: "assets/photo/fashion-blazer.webp", cap: "Tailored blazer, black and white" }, ...byId("fashion", ["d2ac6511", "be6c5478", "b5c8cd81", "1e6e5e6e", "d5380e6b", "42f76f7e"])] },
   { name: "Travel", line: "Light, colour and water, collected on the road.",
     all: [...byId("thailand", ["fee258a2"]), TRV("sharm-coast", "Sinai coast"), TRV("sinai-underwater", "Underwater"),
           ...byId("thailand", ["d84afc29", "c21b4e67", "f294d45c", "301fae08", "f34fbd28", "24fd3046"]),
           TRV("sharm-wake", "Boat wake, Red Sea"), TRV("salt-sunset", "Mirror shore at sunset"), TRV("sharm-yacht", "Yacht at anchor, Red Sea"), TRV("sea-toast", "A toast at sunset")] },
   { name: "October 7", line: "Documentary photographs from Tel Aviv and the Gaza Envelope communities: the protests at home, and the forces gearing up before heading into battle.",
-    all: byId("october", ["7d5a4c2f", "987354223", "08998a1f", "f319ced8", "579e7171", "4332019f", "9263af54", "4c56c264"]) }
+    all: byId("october", ["7d5a4c2f", "987354223", "08998a1f", "f319ced8", "579e7171", "4332019f", "9263af54", "4c56c264"]) },
+  { name: "Jewelry", line: "Campaign and product stills for Keyzar.",
+    all: [PIC(1, "Three rings on white silk"), PIC(2, "Oval ring in sunlight"), PIC(3, "Eye through the ring"), PIC(4, "Radiant hidden halo, macro"), PIC(5, "Open ring box")] },
+  { name: "Fashion", line: "Silhouette, attitude and light, composed for the editorial page.",
+    all: [...byId("fashion", ["91d6329a"]), PIC(6, "Red dress against the sky"), { thumb: "assets/photo/thumb/fashion-blazer.webp", full: "assets/photo/fashion-blazer.webp", cap: "Tailored blazer, black and white" }, ...byId("fashion", ["d2ac6511", "be6c5478", "b5c8cd81", "1e6e5e6e", "d5380e6b", "42f76f7e"])] }
 ];
 const chapWrap = $("#chapters");
 if (chapWrap) CHAPTERS.forEach((ch, ci) => {
