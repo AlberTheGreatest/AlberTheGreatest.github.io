@@ -8,7 +8,7 @@ const DUR = {
   bride: 35, "craft-to-love": 43, "made-by-hand": 60, "shoot-days": 60,
   mia: 13, "ring-guide": 17, natalie: 11, eleanor: 17,
   "three-points": 136, "bulgaryo-film": 62, "lb-beauty": 54, "kevin-intro": 40, lidor: 151, tomorrow: 236, "two-am": 30,
-  "four-seasons": 18, bulgaryo: 18, retro: 52, "look-14": 52, "red-suit": 11, reel: 33, reel: 33
+  "four-seasons": 18, bulgaryo: 18, retro: 52, "look-14": 52, "red-suit": 11, reel: 52
 };
 const fmt = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 $$(".card[data-v]").forEach(c => { const d = $(".dur", c); if (d && DUR[c.dataset.v]) d.textContent = fmt(DUR[c.dataset.v]); });
@@ -429,3 +429,6 @@ document.addEventListener("keydown", e => {
   else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   else if (!d.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
 });
+
+/* ---------- Showreel (hero button) ---------- */
+$$("[data-reel]").forEach(b => b.addEventListener("click", () => open([{ type: "video", src: "assets/video/reel.mp4?v=52", poster: "assets/img/reel.webp", cap: "Showreel 2022–2025" }], 0)));

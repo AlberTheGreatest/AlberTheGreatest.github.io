@@ -769,3 +769,9 @@ body.loading .hero-title .line>span,body.loading .load{animation-play-state:paus
 .contact-links a:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 @media (max-width:1100px){ .contact-links{grid-template-columns:repeat(3,1fr)} }
 @media (max-width:700px){ .contact-links{grid-template-columns:1fr} }
+
+/* Showreel button next to 'View the work' */
+.hero-reel{margin-left:clamp(18px,3vw,36px);background:none;border:0;padding:0;cursor:pointer;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:400}
+.hero-reel b{font-size:12px;padding-left:2px}
+.hero-reel:hover b{animation:none}
+@media (max-width:520px){.hero-reel{display:flex;margin-left:0;margin-top:14px}}
