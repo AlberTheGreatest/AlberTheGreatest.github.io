@@ -286,7 +286,7 @@ $$("[data-group]").forEach(g => {
     frame.dataset.cursor = "Play";
     asButton(frame, `Play ${c.dataset.t}`, () => open(items, i));
     if (MB[c.dataset.v]) {
-      const h = $("h4", meta);
+      const h = $("h3", meta);
       h.insertAdjacentHTML("afterend", `<span class="mb-cue mono">✱ Moodboard</span>`);
       meta.classList.add("has-mb"); meta.dataset.cursor = "Moodboard";
       asButton(meta, `Open the moodboard for ${c.dataset.t}`, () => openCase(c.dataset.v));
@@ -411,10 +411,9 @@ $$('a[href^="#"]').forEach(a => a.addEventListener("click", e => {
   if (matchMedia("(prefers-reduced-motion:reduce)").matches || sessionStorage.getItem("as-intro")) { body.classList.remove("loading"); body.classList.add("ready"); return; }
   let n = 0, ready = false, done = false;
   const finish = () => { if (done) return; done = true; count.textContent = "100"; setTimeout(() => { body.classList.add("ready"); body.classList.remove("loading"); try { sessionStorage.setItem("as-intro", "1"); } catch (e) {} }, 180); };
-  hero.addEventListener("canplay", () => ready = true, { once: true });
-  if (hero.readyState >= 3) ready = true;
+  ready = true;                                   // the hero shows its poster at once; no need to wait for the video
   const tick = () => { n = Math.min(ready ? n + 9 : n + 2, ready ? 100 : 88); count.textContent = String(n).padStart(2, "0"); if (n >= 100) finish(); else if (!done) setTimeout(tick, 40); };
-  tick(); setTimeout(finish, 1800);
+  tick(); setTimeout(finish, 700);
 })();
 
 /* Focus trap: Tab stays inside whichever dialog is open */
@@ -432,3 +431,9 @@ document.addEventListener("keydown", e => {
 
 /* ---------- Showreel (hero button) ---------- */
 $$("[data-reel]").forEach(b => b.addEventListener("click", () => open([{ type: "video", src: "assets/video/reel.mp4?v=52", poster: "assets/img/reel.webp", cap: "Showreel 2022–2025" }], 0)));
+
+/* ---------- Hero loop: start the background video only after the page has loaded (keeps it off the critical path) ---------- */
+window.addEventListener("load", () => {
+  const v = $(".hero-video"); if (!v || !v.dataset.src) return;
+  setTimeout(() => { v.src = v.dataset.src; v.autoplay = true; v.play().catch(() => {}); }, 150);
+});
