@@ -107,7 +107,7 @@ if (chapWrap) CHAPTERS.forEach((ch, ci) => {
       <p class="chapter-line">${ch.line}</p>
       <button class="pill mono chapter-all">View all ${items.length} <span aria-hidden="true">→</span></button>
     </div>
-    <div class="chapter-frames">${[0, 1, 2].map(i => `<figure class="bw" data-cursor="View" data-i="${i}"><img src="${ch.all[i].thumb}" alt="${ch.all[i].cap}" loading="lazy"><figcaption class="mono">${ch.all[i].cap}</figcaption></figure>`).join("")}</div>`;
+    <div class="chapter-frames">${[0, 1, 2].map(i => `<figure class="bw" data-cursor="View" data-i="${i}"><img src="${ch.all[i].thumb}" srcset="${ch.all[i].thumb.replace(/\.webp$/, "-480.webp")} 480w, ${ch.all[i].thumb} 900w" sizes="(max-width:700px) 33vw, 24vw" alt="${ch.all[i].cap}" loading="lazy"><figcaption class="mono">${ch.all[i].cap}</figcaption></figure>`).join("")}</div>`;
   $(".chapter-all", el).addEventListener("click", () => open(items, 0));
   $$("figure", el).forEach(f => f.addEventListener("click", () => open(items, +f.dataset.i)));
   chapWrap.appendChild(el);
@@ -274,7 +274,7 @@ lb.addEventListener("touchend", e => {
 /* Video cards: the image plays the film (each row is a playlist), the title opens the moodboard */
 const hasMouse = matchMedia("(hover:hover) and (pointer:fine)").matches;
 const asButton = (el, label, fn) => {
-  el.setAttribute("role", "button"); el.setAttribute("tabindex", "0"); el.setAttribute("aria-label", label);
+  el.setAttribute("role", "button"); el.setAttribute("tabindex", "0"); if (label) el.setAttribute("aria-label", label);
   el.addEventListener("click", fn);
   el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fn(); } });
 };
@@ -287,9 +287,9 @@ $$("[data-group]").forEach(g => {
     asButton(frame, `Play ${c.dataset.t}`, () => open(items, i));
     if (MB[c.dataset.v]) {
       const h = $("h3", meta);
-      h.insertAdjacentHTML("afterend", `<span class="mb-cue mono">✱ Moodboard</span>`);
+      h.insertAdjacentHTML("afterend", `<span class="mb-cue mono"><span aria-hidden="true">✱ </span>Moodboard</span>`);
       meta.classList.add("has-mb"); meta.dataset.cursor = "Moodboard";
-      asButton(meta, `Open the moodboard for ${c.dataset.t}`, () => openCase(c.dataset.v));
+      asButton(meta, null, () => openCase(c.dataset.v));
     }
     if (hasMouse) {
       let v = null, t = null;

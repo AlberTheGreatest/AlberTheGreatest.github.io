@@ -492,7 +492,8 @@ body.ready .intro-in{opacity:0}
 @media (max-width:700px){.contact-side{margin-bottom:30px}.mb-keys{display:none}}
 @media (prefers-reduced-motion:reduce){.intro{display:none}}
 /* Accessibility: AA contrast for small accent text on light backgrounds */
-.light .sec-num,.about .sec-num,.light .mb-cue,.about-cols h3{color:#137a74}
+.light .sec-num,.about .sec-num,.light .mb-cue,.about-cols h3{color:#0f6863}
+.light .mb-cue{opacity:1}
 .case .mb-play:focus-visible,.meta.has-mb:focus-visible,.frame:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .live{white-space:nowrap}
 .contact-email{overflow-wrap:anywhere}
