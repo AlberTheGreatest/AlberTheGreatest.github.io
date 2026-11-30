@@ -284,7 +284,7 @@ $$("[data-group]").forEach(g => {
   cards.forEach((c, i) => {
     const frame = $(".frame", c), meta = $(".meta", c);
     frame.dataset.cursor = "Play";
-    asButton(frame, `Play ${c.dataset.t}`, () => open(items, i));
+    asButton(frame, `Play ${c.dataset.t}` + (DUR[c.dataset.v] ? `, ${fmt(DUR[c.dataset.v])}` : ""), () => open(items, i));
     if (MB[c.dataset.v]) {
       const h = $("h3", meta);
       h.insertAdjacentHTML("afterend", `<span class="mb-cue mono"><span aria-hidden="true">✱ </span>Moodboard</span>`);
@@ -413,7 +413,7 @@ $$('a[href^="#"]').forEach(a => a.addEventListener("click", e => {
   const finish = () => { if (done) return; done = true; count.textContent = "100"; setTimeout(() => { body.classList.add("ready"); body.classList.remove("loading"); try { sessionStorage.setItem("as-intro", "1"); } catch (e) {} }, 180); };
   ready = true;                                   // the hero shows its poster at once; no need to wait for the video
   const tick = () => { n = Math.min(ready ? n + 9 : n + 2, ready ? 100 : 88); count.textContent = String(n).padStart(2, "0"); if (n >= 100) finish(); else if (!done) setTimeout(tick, 40); };
-  tick(); setTimeout(finish, 700);
+  tick(); setTimeout(finish, 350);
 })();
 
 /* Focus trap: Tab stays inside whichever dialog is open */
