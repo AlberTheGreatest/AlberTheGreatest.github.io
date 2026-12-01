@@ -2092,7 +2092,7 @@ const MB = {
 "Eleanor",
 "The Yes"
 ],
-"cat": "Commercial",
+"cat": "Social ad",
 "vision": "The proposal told through hands: the box, the ring, the fit, and the moment she can't hold it in.",
 "desc": "A proposal in close-ups against soft grey light: the box opens, the marquise is lifted out, she slides it on, and both hands rise to her face.",
 "tags": [
@@ -2853,5 +2853,392 @@ const MB = {
 0.85
 ],
 "dur": 150.6
+},
+"two-am": {
+"t": [
+"2 AM",
+"Workspace"
+],
+"cat": "Documentary short",
+"film": "two-am-full",
+"vision": "A personal film made over several years: the nights, the cities, and the way back.",
+"desc": "Shot across several years and cut as one stream of nights, cities and people. From 2:33 it turns to my recovery after surviving a life-or-death event: training the body again, the people who stayed close, and the first steps back.",
+"tags": [
+"Night light",
+"Cinemascope",
+"Hand-held",
+"The way back"
+],
+"meta": [
+[
+"Concept, camera, edit",
+"Albert Shamaev"
+],
+[
+"Type",
+"Personal documentary"
+],
+[
+"Shot over",
+"Several years"
+],
+[
+"Format",
+"3:53 · 2.39:1"
+]
+],
+"phrase": null,
+"v": false,
+"labels": [
+"The night",
+"The face",
+"The cathedral",
+"The marble",
+"Training again",
+"The horizon"
+],
+"palside": true,
+"times": [
+52.0,
+88.0,
+119.0,
+125.0,
+162.0,
+194.0
+],
+"beats": [
+[
+0,
+"2 AM",
+"Bars, the road, the moon"
+],
+[
+56,
+"Home and away",
+"Ovens, fountains, flags"
+],
+[
+84,
+"The cities",
+"Faces, statues, Milan"
+],
+[
+140,
+"The table",
+"Long dinners with friends"
+],
+[
+153,
+"The way back",
+"Recovery after surviving"
+],
+[
+218,
+"First steps",
+"Walking again"
+]
+],
+"pal": [
+[
+"Night",
+"#0D0D0C"
+],
+[
+"Espresso",
+"#31221B"
+],
+[
+"Rust",
+"#41342E"
+],
+[
+"Taupe",
+"#695952"
+],
+[
+"Ash",
+"#9F9491"
+],
+[
+"Bone",
+"#E2D9D3"
+]
+],
+"bar": [
+"#030303",
+"#1A100D",
+"#7E7582",
+"#787170",
+"#645F5E",
+"#7A6B72",
+"#524244",
+"#503F42",
+"#56403B",
+"#040404",
+"#323232",
+"#333333",
+"#141414",
+"#151515",
+"#251C18",
+"#472B1E",
+"#393434",
+"#2D2727",
+"#575352",
+"#7D7776",
+"#614133",
+"#6E6F68",
+"#1C1C1B",
+"#68746F",
+"#50433A",
+"#676965",
+"#5B5351",
+"#5C5453",
+"#554746",
+"#847B77",
+"#928985",
+"#8B7A74",
+"#90877E",
+"#A8A8A6",
+"#A4A7A7",
+"#716866",
+"#15120D",
+"#14100E",
+"#59524E",
+"#716962",
+"#2E2621",
+"#8F7969",
+"#55514D",
+"#37393A",
+"#6F5D4D",
+"#594D48",
+"#686561",
+"#362728",
+"#7C5E5A",
+"#6A6558",
+"#34282A",
+"#3A2C2C",
+"#010101",
+"#513D3C",
+"#C27957",
+"#644F41",
+"#656E6F",
+"#564B46",
+"#7F7D7A",
+"#A19083",
+"#32302E",
+"#1C1A18",
+"#273539",
+"#243337",
+"#87BFCE",
+"#6CA2AF",
+"#8DC4CF",
+"#726D6B",
+"#635F5D",
+"#1D1C1B",
+"#090705",
+"#261D19"
+],
+"marks": [
+0.2229,
+0.3772,
+0.51,
+0.5358,
+0.6943,
+0.8315
+],
+"dur": 233.3
+},
+"bulgaryo-film": {
+"t": [
+"Bulgaryo",
+"The Old City"
+],
+"cat": "Fashion campaign",
+"vision": "Tailoring, black tie and bridal white, set against the stone and sky of Jerusalem's Old City.",
+"desc": "A campaign film for Bulgaryo by Maingroom: light suits, black tie and bridal white moving through the alleys, markets and walls of the Old City, shot low and close in soft daylight.",
+"tags": [
+"Jerusalem stone",
+"Tailoring",
+"Bridal white",
+"Low angles"
+],
+"meta": [
+[
+"Client",
+"Bulgaryo · Maingroom"
+],
+[
+"Direction, camera",
+"Albert Shamaev"
+],
+[
+"Location",
+"Old City, Jerusalem"
+],
+[
+"Format",
+"1:02 · 16:9"
+]
+],
+"phrase": null,
+"v": false,
+"labels": [
+"The wall",
+"The wind",
+"The stairs",
+"The door",
+"The street",
+"The bride"
+],
+"palside": true,
+"times": [
+46.3,
+4.0,
+13.0,
+41.5,
+43.0,
+49.5
+],
+"beats": [
+[
+2,
+"The wind",
+"Pink tailoring, shot from below"
+],
+[
+12,
+"The stairs",
+"The cast on the Old City steps"
+],
+[
+24,
+"The alley",
+"Suits in the side streets"
+],
+[
+40,
+"The door",
+"A groom, a bride, a doorway"
+],
+[
+48,
+"The bride",
+"Bridal white against the sky"
+],
+[
+54,
+"Black tie",
+"The crew at sunset"
+]
+],
+"pal": [
+[
+"Charcoal",
+"#49424A"
+],
+[
+"Steel",
+"#8A858D"
+],
+[
+"Rose stone",
+"#94A7B8"
+],
+[
+"Dove",
+"#BBACB6"
+],
+[
+"Sky",
+"#C2D1DE"
+],
+[
+"Haze",
+"#DFF0F8"
+]
+],
+"bar": [
+"#070707",
+"#414949",
+"#7F7677",
+"#665E5E",
+"#84888C",
+"#979CA0",
+"#756461",
+"#5E646D",
+"#6E676C",
+"#79716F",
+"#8F868B",
+"#A2989A",
+"#786E68",
+"#897F85",
+"#858F91",
+"#7E898D",
+"#978F95",
+"#6B6F74",
+"#AEB0B4",
+"#B7CED1",
+"#808D96",
+"#7F8991",
+"#3D454F",
+"#69666B",
+"#717478",
+"#7D7779",
+"#7B7174",
+"#A6999F",
+"#847D84",
+"#5A4B4F",
+"#8D807E",
+"#5E5556",
+"#4D484B",
+"#9F969A",
+"#999397",
+"#7B5F68",
+"#A39697",
+"#AC9E9E",
+"#68595E",
+"#676970",
+"#878089",
+"#A09496",
+"#A79C9D",
+"#766D72",
+"#7C7D8A",
+"#7F7375",
+"#A99EAB",
+"#837F96",
+"#8D7574",
+"#9A9095",
+"#968C91",
+"#867C80",
+"#7F8087",
+"#808183",
+"#808083",
+"#7F7F83",
+"#BFC7D3",
+"#C0D3E2",
+"#979CA8",
+"#8DA5B3",
+"#839198",
+"#5A575E",
+"#534E53",
+"#9FB1BB",
+"#5B666A",
+"#736E74",
+"#93A6A6",
+"#63656A",
+"#606267",
+"#707376",
+"#6D6B6C",
+"#070707"
+],
+"marks": [
+0.7417,
+0.0641,
+0.2083,
+0.6649,
+0.6889,
+0.793
+],
+"dur": 62.4
 }
 };

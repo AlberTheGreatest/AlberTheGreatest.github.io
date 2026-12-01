@@ -7,8 +7,8 @@ const DUR = {
   bellavista: 23, solea: 21, aurasync: 35, royalty: 21, "diamond-rain": 13, "sketch-to-ring": 29,
   bride: 35, "craft-to-love": 43, "made-by-hand": 60, "shoot-days": 60,
   mia: 13, "ring-guide": 17, natalie: 11, eleanor: 17,
-  "three-points": 136, "bulgaryo-film": 62, "lb-beauty": 54, "kevin-intro": 40, lidor: 151, tomorrow: 236, "two-am": 30,
-  "four-seasons": 18, bulgaryo: 18, retro: 52, "look-14": 52, "red-suit": 11, reel: 52
+  "three-points": 136, "bulgaryo-film": 62, "lb-beauty": 54, "kevin-intro": 40, lidor: 151, tomorrow: 236, "two-am": 30, "two-am-full": 233,
+  "four-seasons": 18, bulgaryo: 18, retro: 52, "look-14": 52, "red-suit": 11, reel: 99
 };
 const fmt = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 $$(".card[data-v]").forEach(c => { const d = $(".dur", c); if (d && DUR[c.dataset.v]) d.textContent = fmt(DUR[c.dataset.v]); });
@@ -69,7 +69,7 @@ const SERIES = [
       ["a25983_f294d45c282042198922ebdb6ff54ade", "Blessing in a red-gold temple"],
       ["a25983_c21b4e670bfc4bae99396273d615ff68", "Monks in saffron robes"],
       ["a25983_fee258a2bf474174b2dc937d4a60b3eb", "Fire dancer"],
-      ["a25983_47b9ce84666446eea87c6bab1c60cb22", "Market stall"],
+      ["a25983_47b9ce84666446eea87c6bab1c60cb22", "Not impressed, Thai market"],
       ["a25983_301fae08657f4dc0b86939495ad1dc43", "Terraced paddies at dusk, Pai"],
       ["a25983_6b3018df995c4ff4a09a3f0bd25ec82b", "Crossing blazing staffs"],
       ["a25983_f34fbd28e124404fb900e3e174867c11", "Monk and motorbike"],
@@ -83,21 +83,29 @@ const S = key => SERIES.find(x => x.key === key);
 const byId = (key, ids) => ids.map(id => { const it = S(key).items.find(([x]) => x.includes(id)); return { thumb: P(it[0]).thumb, full: P(it[0]).full, cap: it[1] }; });
 const PIC = (n, cap) => ({ thumb: `assets/img/p${n}.webp`, full: `assets/photo/full/p${n}.webp`, cap });
 const TRV = (k, cap) => ({ thumb: `assets/photo/travel/thumb/${k}.webp`, full: `assets/photo/travel/${k}.webp`, cap });
+const Q = (k, cap) => ({ ...P(k), cap });      // a photo stored under assets/photo by name
 const CHAPTERS = [
   { name: "Travel", line: "Light, colour and water, collected on the road.",
-    all: [...byId("thailand", ["fee258a2"]), TRV("sharm-coast", "Sinai coast"), TRV("sinai-underwater", "Underwater"),
-          ...byId("thailand", ["d84afc29", "c21b4e67", "f294d45c", "301fae08", "f34fbd28", "24fd3046"]),
-          TRV("sharm-wake", "Boat wake, Red Sea"), TRV("salt-sunset", "Mirror shore at sunset"), TRV("sharm-yacht", "Yacht at anchor, Red Sea"), TRV("sea-toast", "A toast at sunset")] },
+    all: [...byId("thailand", ["47b9ce84"]), TRV("sharm-coast", "Sinai coast"), TRV("sinai-underwater", "Underwater"),
+          ...byId("thailand", ["d84afc29", "c21b4e67", "f294d45c", "301fae08", "ffe570c3", "f34fbd28", "24fd3046", "39fdbbaa"]),
+          TRV("salt-sunset", "Mirror shore at sunset"), TRV("sea-toast", "A toast at sunset")] },
   { name: "October 7", line: "Documentary photographs from Tel Aviv and the Gaza Envelope communities: the protests at home, and the forces gearing up before heading into battle.",
-    all: byId("october", ["7d5a4c2f", "987354223", "08998a1f", "f319ced8", "579e7171", "4332019f", "9263af54", "4c56c264"]) },
-  { name: "Jewelry", line: "Campaign and product stills for Keyzar.",
-    all: [PIC(1, "Three rings on white silk"), PIC(2, "Oval ring in sunlight"), PIC(3, "Eye through the ring"), PIC(4, "Radiant hidden halo, macro"), PIC(5, "Open ring box")] },
+    all: byId("october", ["7d5a4c2f", "987354223", "579e7171", "08998a1f", "f319ced8", "4177e5a0", "4332019f", "473f42a9", "9263af54", "ef9e6219", "cdc0df4f", "4173be0f", "4c56c264"]) },
+  { name: "Jewelry", line: "Campaign, product and workshop stills for Keyzar.",
+    all: [PIC(1, "Three rings on white silk"), PIC(3, "Eye through the ring"), Q("jw-factory-setting", "Setting the stones, workshop"),
+          Q("jw-model-eye-radiant", "Radiant ring, a glance"), PIC(4, "Radiant hidden halo, macro"), Q("jw-emerald-marquise", "Emerald marquise"),
+          Q("jw-marquise-trio", "Marquise trio, macro"), Q("jw-gaze-stack", "Elongated stack, a gaze"), Q("jw-setting-tweezers", "The centre stone, set by hand"),
+          Q("jw-moody-pear", "Pear stack in side light"), Q("jw-packshot-9251", "Hidden halo in soft light"), PIC(2, "Oval ring in sunlight"),
+          Q("jw-polishing-wheel", "Final polish at the wheel")] },
   { name: "Fashion", line: "Silhouette, attitude and light, composed for the editorial page.",
-    all: [...byId("fashion", ["91d6329a"]), PIC(6, "Red dress against the sky"), { thumb: "assets/photo/thumb/fashion-blazer.webp", full: "assets/photo/fashion-blazer.webp", cap: "Tailored blazer, black and white" }, ...byId("fashion", ["d2ac6511", "be6c5478", "b5c8cd81", "1e6e5e6e", "d5380e6b", "42f76f7e"])] }
+    // order keeps the same model at least four frames apart
+    all: [PIC(6, "Red dress against the sky"), ...byId("fashion", ["91d6329a"]), { thumb: "assets/photo/thumb/fashion-blazer.webp", full: "assets/photo/fashion-blazer.webp", cap: "Tailored blazer, black and white" },
+          ...byId("fashion", ["e363dcfa", "d2ac6511", "b5c8cd81", "42f76f7e", "be6c5478"]), Q("fs-garden-yellow", "Yellow print dress in the garden"),
+          Q("fs-street-perch", "Perched above the street"), ...byId("fashion", ["1e6e5e6e"]), Q("fs-sunset-split", "Rooftop split at sunset"), ...byId("fashion", ["d5380e6b"])] }
 ];
 const chapWrap = $("#chapters");
 if (chapWrap) CHAPTERS.forEach((ch, ci) => {
-  const items = ch.all.map(x => ({ type: "img", src: x.full, cap: `${ch.name} · ${x.cap}` }));
+  const items = ch.all.map(x => ({ type: "img", src: x.full, thumb: x.thumb.replace(/\.webp$/, "-480.webp"), cap: `${ch.name} · ${x.cap}` }));
   const el = document.createElement("article");
   el.className = "chapter reveal";
   el.innerHTML = `
@@ -120,7 +128,7 @@ const caseEl = $("#case"), caseInner = $("#caseInner"), caseScroll = $("#caseScr
 const FILM_ORDER = $$(".card[data-v]").map(c => c.dataset.v).filter(v => MB[v]);
 const pad2 = n => String(n).padStart(2, "0");
 
-const MBV = 9;
+const MBV = 13;
 function openCase(key) {
   const m = MB[key]; if (!m) return;
   const i = FILM_ORDER.indexOf(key), n = FILM_ORDER.length;
@@ -154,7 +162,7 @@ function openCase(key) {
         <ol class="mb-beats" style="--n:${m.beats.length}">${m.beats.map(([s, t, d]) => `<li><small>${tc(s)}</small><b>${t}</b><span>${d}</span></li>`).join("")}</ol>
       </div>
       <div class="mb-foot">
-        <button class="mb-play" data-playfilm><b></b>Play the film <small>${card ? $(".dur", card).textContent : ""}</small></button>
+        <button class="mb-play" data-playfilm><b></b>Play the ${m.film ? "full film" : "film"} <small>${m.film ? fmt(DUR[m.film]) : card ? $(".dur", card).textContent : ""}</small></button>
         ${m.palside ? "" : pal + type}
         <div class="mb-nav"><button data-go="${prev}" aria-label="Previous board: ${MB[prev].t.join(" ")}">← Prev</button><button data-go="${next}" aria-label="Next board: ${MB[next].t.join(" ")}">Next →</button></div>
       </div>
@@ -162,7 +170,7 @@ function openCase(key) {
   $$("[data-go]", caseInner).forEach(b => b.addEventListener("click", () => openCase(b.dataset.go)));
   const frames = m.labels.map((l, j) => ({ type: "img", src: src(j), cap: `${m.t.join(" ")} · ${l}` }));
   $$(".mb-grid figure", caseInner).forEach((f, k) => f.addEventListener("click", () => open(frames, k)));
-  $("[data-playfilm]", caseInner).addEventListener("click", () => open([{ type: "video", src: `assets/video/${key}.mp4?v=3`, poster: card ? $("img", card).getAttribute("src") : "", cap: m.t.join(" ") }], 0));
+  $("[data-playfilm]", caseInner).addEventListener("click", () => open([{ type: "video", src: m.film ? `assets/video/${m.film}.mp4?v=1` : `assets/video/${key}.mp4?v=3`, poster: card ? $("img", card).getAttribute("src") : "", cap: m.t.join(" ") + (m.film ? " · Full film" : "") }], 0));
   caseScroll.scrollTop = 0;
   if (!caseEl.classList.contains("open")) { caseEl.classList.add("open"); caseEl.setAttribute("aria-hidden", "false"); lockScroll(true); }
   fitBoard();
@@ -231,12 +239,31 @@ function render() {
   if (it.type === "video") {
     const v = document.createElement("video");
     v.src = it.src; v.poster = it.poster; v.controls = true; v.autoplay = true; v.playsInline = true; v.setAttribute("playsinline", "");
+    if (it.captions) {                               // subtitles: on by default, the viewer can switch them off in the player
+      const tr = document.createElement("track");
+      tr.kind = "captions"; tr.srclang = "en"; tr.label = "English"; tr.src = it.captions; tr.default = true;
+      v.appendChild(tr); v.addEventListener("loadedmetadata", () => { if (v.textTracks[0]) v.textTracks[0].mode = "showing"; }, { once: true });
+    }
     stage.appendChild(v); v.play().catch(() => {});
   } else {
     const im = document.createElement("img"); im.src = it.src; im.alt = it.cap; stage.appendChild(im);
   }
   cap.textContent = list.length > 1 ? `${it.cap}   ·   ${idx + 1} / ${list.length}` : it.cap;
   $("#lbPrev").hidden = $("#lbNext").hidden = list.length < 2;
+  // photo sets: a strip of thumbnails under the image shows where you are and what's left
+  const strip = $("#lbStrip"), photos = list.length > 1 && list.every(x => x.type === "img" && x.thumb);
+  strip.hidden = !photos; lb.classList.toggle("has-strip", photos);
+  if (photos) {
+    if (strip.dataset.for !== list[0].src) {
+      strip.dataset.for = list[0].src;
+      strip.innerHTML = list.map((x, k) => `<button type="button" data-k="${k}" aria-label="Photo ${k + 1} of ${list.length}"><img src="${x.thumb}" alt="" loading="lazy" decoding="async"></button>`).join("");
+      $$("button", strip).forEach(b => b.addEventListener("click", () => { idx = +b.dataset.k; render(); }));
+    }
+    $$("button", strip).forEach((b, k) => { b.classList.toggle("on", k === idx); b.toggleAttribute("aria-current", k === idx); });
+    const on = $$("button", strip)[idx];
+    strip.scrollTo({ left: on.offsetLeft - strip.clientWidth / 2 + on.offsetWidth / 2, behavior: strip.dataset.ready ? "smooth" : "auto" });
+    strip.dataset.ready = "1";
+  }
 }
 function open(items, i) {
   list = items; idx = i; lastFocus = document.activeElement;
@@ -244,6 +271,7 @@ function open(items, i) {
   render(); $("#lbClose").focus();
 }
 function close() {
+  const s = $("#lbStrip"); s.dataset.ready = ""; s.dataset.for = "";
   lb.classList.remove("open"); lb.setAttribute("aria-hidden", "true"); lockScroll(false); stage.innerHTML = "";
   if (lastFocus) lastFocus.focus({ preventScroll: true });
 }
@@ -285,6 +313,14 @@ $$("[data-group]").forEach(g => {
     const frame = $(".frame", c), meta = $(".meta", c);
     frame.dataset.cursor = "Play";
     asButton(frame, `Play ${c.dataset.t}` + (DUR[c.dataset.v] ? `, ${fmt(DUR[c.dataset.v])}` : ""), () => open(items, i));
+    if (c.dataset.full) {                          // a longer cut of the same film: its own button under the title
+      const f = c.dataset.full, b = document.createElement("button");
+      b.className = "mb-cue mono full-cue"; b.dataset.cursor = "Play"; b.type = "button";
+      b.innerHTML = `<span aria-hidden="true">▶ </span>Full film · ${fmt(DUR[f])}`;
+      b.addEventListener("click", e => { e.stopPropagation(); open([{ type: "video", src: `assets/video/${f}.mp4?v=1`, poster: $("img", c).getAttribute("src"), cap: `${c.dataset.t} · Full film` }], 0); });
+      b.addEventListener("keydown", e => e.stopPropagation());
+      $("h3", meta).insertAdjacentElement("afterend", b);
+    }
     if (MB[c.dataset.v]) {
       const h = $("h3", meta);
       h.insertAdjacentHTML("afterend", `<span class="mb-cue mono"><span aria-hidden="true">✱ </span>Moodboard</span>`);
@@ -430,7 +466,7 @@ document.addEventListener("keydown", e => {
 });
 
 /* ---------- Showreel (hero button) ---------- */
-$$("[data-reel]").forEach(b => b.addEventListener("click", () => open([{ type: "video", src: "assets/video/reel.mp4?v=52", poster: "assets/img/reel.webp", cap: "Showreel 2022–2025" }], 0)));
+$$("[data-reel]").forEach(b => b.addEventListener("click", () => open([{ type: "video", src: "assets/video/reel.mp4?v=102", poster: "assets/img/reel.webp?v=2", cap: "Showreel 2022–2026", captions: "assets/video/reel.vtt?v=4" }], 0)));
 
 /* ---------- Hero loop: start the background video only after the page has loaded (keeps it off the critical path) ---------- */
 window.addEventListener("load", () => {

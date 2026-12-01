@@ -157,9 +157,9 @@ em{font-family:var(--serif);font-style:italic;font-weight:400}
 .meta{padding-top:14px;display:flex;flex-direction:column}
 .meta h3{font-family:var(--serif);font-weight:400;font-size:clamp(22px,2vw,30px);line-height:1.05;transition:transform .5s var(--ease)}
 .meta.has-mb{cursor:pointer;align-items:flex-start}
-.meta.has-mb h4{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .5s var(--ease),color .3s}
-.meta.has-mb:hover h4,.meta.has-mb:focus-visible h4{background-size:100% 1px;color:var(--accent)}
-.light .meta.has-mb:hover h4{color:var(--accent-deep)}
+.meta.has-mb h3{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .5s var(--ease),color .3s}
+.meta.has-mb:hover h3,.meta.has-mb:focus-visible h3{background-size:100% 1px;color:var(--accent)}
+.light .meta.has-mb:hover h3{color:var(--accent-deep)}
 .mb-cue{order:3;margin-top:8px;font-size:9.5px;color:var(--accent);opacity:.75;transition:opacity .3s,transform .4s var(--ease)}
 .light .mb-cue{color:var(--accent-deep)}
 .meta.has-mb:hover .mb-cue{opacity:1;transform:translateX(4px)}
@@ -778,3 +778,59 @@ body.ready .intro-in{opacity:0}
 .hero-reel:hover b{animation:none}
 @media (max-width:520px){.hero-reel{display:flex;margin-left:0;margin-top:14px}}
 @media (max-width:420px){.tile h2{font-size:24px}}
+
+/* full-film button (2 AM): same look as the moodboard cue */
+.full-cue{background:none;border:0;padding:0;font-family:var(--mono);font-weight:inherit;line-height:inherit;letter-spacing:inherit;text-transform:uppercase;text-align:left;cursor:pointer;justify-self:start}
+.meta .mb-cue+.full-cue,.feat .card:first-child .meta .mb-cue+.full-cue{margin-top:10px}
+.full-cue:hover,.full-cue:focus-visible{opacity:1;transform:translateX(4px)}
+
+/* ---------- Viewer: centred arrow buttons + thumbnail strip for photo sets ---------- */
+.lb-nav{display:grid;place-items:center;padding:0;width:52px;height:52px;line-height:0;color:var(--bone);background:rgba(20,20,20,.45);border:1px solid rgba(230,229,225,.28);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:background .3s,color .3s,border-color .3s}
+.lb-nav svg{display:block;transition:transform .3s var(--ease)}
+.lb-nav:hover,.lb-nav:focus-visible{background:var(--bone);color:var(--ink);border-color:var(--bone)}
+.lb-prev:hover svg{transform:translateX(-2px)}.lb-next:hover svg{transform:translateX(2px)}
+.lb-nav[hidden]{display:none}
+.lb-strip{position:absolute;left:0;right:0;bottom:16px;z-index:2;display:flex;gap:6px;overflow-x:auto;padding:4px max(16px,calc(50% - 360px));scrollbar-width:none;justify-content:safe center}
+.lb-strip[hidden]{display:none}
+.lb-strip::-webkit-scrollbar{display:none}
+.lb-strip button{flex:0 0 auto;width:58px;height:58px;padding:0;border-radius:4px;overflow:hidden;opacity:.42;outline:1px solid transparent;outline-offset:2px;transition:opacity .25s,outline-color .25s}
+.lb-strip button:hover{opacity:.8}
+.lb-strip button.on{opacity:1;outline-color:var(--bone)}
+.lb-strip img{width:100%;height:100%;object-fit:cover;display:block}
+.lightbox.has-strip .lb-stage{padding-bottom:132px}
+.lightbox.has-strip .lb-cap{bottom:94px}
+@media (max-width:700px){
+  .lb-nav{width:44px;height:44px}
+  .lb-strip{bottom:12px;gap:5px}.lb-strip button{width:46px;height:46px}
+  .lightbox.has-strip .lb-stage{padding-bottom:128px}
+  .lightbox.has-strip .lb-cap{bottom:80px}
+  .lightbox.has-strip .lb-nav{bottom:70px}
+}
+
+/* two actions in one card (2 AM): each highlights on its own */
+.meta.has-mb:hover .full-cue{opacity:.75;transform:none}
+.meta.has-mb .full-cue:hover,.meta.has-mb .full-cue:focus-visible{opacity:1;transform:translateX(4px)}
+.meta.has-mb:has(.full-cue:hover) .mb-cue:not(.full-cue){opacity:.75;transform:none}
+.meta.has-mb:has(.full-cue:hover) h3{background-size:0 1px;color:inherit}
+.light .meta.has-mb:has(.full-cue:hover) h3{color:inherit}
+
+/* showreel: a filled pill so it reads as the primary action */
+.hero-reel{display:inline-flex;align-items:center;gap:12px;padding:7px 20px 7px 7px;border-radius:100px;background:var(--bone);color:var(--ink);font-weight:500;transition:background .3s,color .3s,transform .3s var(--ease)}
+.hero-reel b{width:36px;height:36px;border:0;background:var(--ink);color:var(--bone);font-size:11px;padding-left:2px}
+.hero-reel small{font-size:10px;letter-spacing:.12em;opacity:.72;margin-left:2px}
+.hero-reel:hover,.hero-reel:focus-visible{background:var(--accent);color:var(--ink);transform:translateY(-1px)}
+.hero-reel:hover b{background:var(--ink);color:var(--accent);border:0}
+@media (max-width:520px){.hero-reel{display:inline-flex;margin-top:16px}}
+
+/* "View the work": a calm ambient ring + a fill that rises on hover */
+.hero-cta:not(.hero-reel) b{position:relative;isolation:isolate;overflow:hidden;border-color:color-mix(in srgb,var(--accent) 45%,var(--slate))}
+.hero-cta:not(.hero-reel) b::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--accent);transform:translateY(101%);transition:transform .7s var(--ease);z-index:-1}
+.hero-cta:not(.hero-reel):hover b,.hero-cta:not(.hero-reel):focus-visible b{background:transparent;color:var(--ink);border-color:var(--accent)}
+.hero-cta:not(.hero-reel):hover b::before,.hero-cta:not(.hero-reel):focus-visible b::before{transform:none}
+.hero-cta:not(.hero-reel){position:relative}
+.hero-cta:not(.hero-reel)::after{content:"";position:absolute;left:0;top:50%;width:42px;height:42px;margin-top:-21px;border-radius:50%;pointer-events:none;animation:ctaBreath 3.6s ease-in-out 2.4s infinite}
+@keyframes ctaBreath{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 38%,transparent)}70%,100%{box-shadow:0 0 0 14px color-mix(in srgb,var(--accent) 0%,transparent)}}
+@media (prefers-reduced-motion:reduce){.hero-cta:not(.hero-reel)::after{animation:none}}
+
+/* showreel subtitles */
+.lb-stage video::cue{font-family:"Inter Tight",system-ui,sans-serif;font-size:clamp(14px,1.6vw,22px);line-height:1.35;color:#f2f1ed;background:rgba(10,10,10,.62)}
