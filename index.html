@@ -790,6 +790,14 @@ body.ready .intro-in{opacity:0}
 @keyframes ctaBreath{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 38%,transparent)}70%,100%{box-shadow:0 0 0 14px color-mix(in srgb,var(--accent) 0%,transparent)}}
 @media (prefers-reduced-motion:reduce){.hero-cta:not(.hero-reel)::after{animation:none}}
 .lb-stage video::cue{font-family:"Inter Tight",system-ui,sans-serif;font-size:clamp(14px,1.6vw,22px);line-height:1.35;color:#f2f1ed;background:rgba(10,10,10,.62)}
+.tile{--tx:0;--ty:0;--lift:0;transform:perspective(1100px) rotateX(calc(var(--ty)*-3deg)) rotateY(calc(var(--tx)*3.8deg))}
+.tile img{transition:filter .9s var(--ease),transform 1.2s var(--ease)}
+.tile .plate,.tile .lift{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;opacity:0}
+.tile.depth .plate,.tile.depth .lift{opacity:1}
+.tile.depth img:not(.lift){transform:translate3d(calc(var(--tx)*3px),calc(var(--ty)*2px),0) scale(1.06)}
+.tile.depth .lift{transform:translate3d(calc(var(--tx)*-6px),calc(var(--ty)*-4px),0) scale(calc(1.06 + var(--lift)*.03))}
+.tile.depth:hover .lift{filter:grayscale(0) brightness(.84) drop-shadow(0 calc(8px + var(--lift)*10px) calc(12px + var(--lift)*12px) rgba(0,0,0,.45))!important}
+@media (hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.tile{transform:none}.tile .plate,.tile .lift{display:none}}
 </style>
 </head>
 <body class="loading">
@@ -840,10 +848,10 @@ body.ready .intro-in{opacity:0}
 
 <!-- TILES -->
 <section class="tiles" id="work" aria-label="Sections">
-  <a class="tile bw" href="#films" data-cursor="Open"><img src="assets/img/bellavista.webp" srcset="assets/img/bellavista-640.webp 640w, assets/img/bellavista.webp 1280w" sizes="(max-width:700px) 50vw, 25vw" width="1280" height="720" alt="" loading="lazy"><div><span class="mono">01<span class="cnt"> · 6 films</span></span><h2>AI Films</h2><p>Spec campaigns and AI jewelry films</p></div></a>
+  <a class="tile bw" href="#films" data-cursor="Open"><img src="assets/img/bellavista.webp" srcset="assets/img/bellavista-640.webp 640w, assets/img/bellavista.webp 1280w" sizes="(max-width:700px) 50vw, 25vw" width="1280" height="720" alt="" loading="lazy"><img class="plate" src="assets/img/pop/bellavista-plate.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="lift" src="assets/img/pop/bellavista.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"><div><span class="mono">01<span class="cnt"> · 6 films</span></span><h2>AI Films</h2><p>Spec campaigns and AI jewelry films</p></div></a>
   <a class="tile bw" href="#commercials" data-cursor="Open"><img src="assets/img/tile-commercials-v2.webp" srcset="assets/img/tile-commercials-v2-480.webp 480w, assets/img/tile-commercials-v2.webp 900w" sizes="(max-width:700px) 50vw, 25vw" width="900" height="1200" alt="" loading="lazy"><div><span class="mono">02<span class="cnt"> · 6 films</span></span><h2>Commercials</h2><p>Keyzar brand films and close-ups</p></div></a>
-  <a class="tile bw" href="#gallery" data-cursor="Open"><img src="assets/img/tile-gallery-v2.webp" srcset="assets/img/tile-gallery-v2-480.webp 480w, assets/img/tile-gallery-v2.webp 900w" sizes="(max-width:700px) 50vw, 25vw" width="900" height="1200" alt="" loading="lazy"><div><span class="mono">03<span class="cnt"> · 5 films</span></span><h2>Productions</h2><p>Commercial, fashion and music films</p></div></a>
-  <a class="tile bw" href="#photography" data-cursor="Open"><img src="assets/img/tile-photography.webp" srcset="assets/img/tile-photography-480.webp 480w, assets/img/tile-photography.webp 900w" sizes="(max-width:700px) 50vw, 25vw" width="900" height="1200" alt="" loading="lazy"><div><span class="mono">04<span class="cnt"> · 4 chapters</span></span><h2>Photography</h2><p>Travel, documentary, jewelry, fashion</p></div></a>
+  <a class="tile bw" href="#gallery" data-cursor="Open"><img src="assets/img/tile-gallery-v2.webp" srcset="assets/img/tile-gallery-v2-480.webp 480w, assets/img/tile-gallery-v2.webp 900w" sizes="(max-width:700px) 50vw, 25vw" width="900" height="1200" alt="" loading="lazy"><img class="plate" src="assets/img/pop/tile-gallery-v2-plate.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="lift" src="assets/img/pop/tile-gallery-v2.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"><div><span class="mono">03<span class="cnt"> · 5 films</span></span><h2>Productions</h2><p>Commercial, fashion and music films</p></div></a>
+  <a class="tile bw" href="#photography" data-cursor="Open"><img src="assets/img/tile-photography.webp" srcset="assets/img/tile-photography-480.webp 480w, assets/img/tile-photography.webp 900w" sizes="(max-width:700px) 50vw, 25vw" width="900" height="1200" alt="" loading="lazy"><img class="plate" src="assets/img/pop/tile-photography-plate.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="lift" src="assets/img/pop/tile-photography.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"><div><span class="mono">04<span class="cnt"> · 4 chapters</span></span><h2>Photography</h2><p>Travel, documentary, jewelry, fashion</p></div></a>
 </section>
 
 <!-- 01 AI FILMS -->
@@ -965,6 +973,6 @@ body.ready .intro-in{opacity:0}
 
 <script defer src="assets/js/lenis.min.js"></script>
 <script defer src="mb-data.js?v=32"></script>
-<script defer src="script.js?v=44"></script>
+<script defer src="script.js?v=46"></script>
 </body>
 </html>

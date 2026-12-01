@@ -473,3 +473,20 @@ window.addEventListener("load", () => {
   const v = $(".hero-video"); if (!v || !v.dataset.src) return;
   setTimeout(() => { v.src = v.dataset.src; v.autoplay = true; v.play().catch(() => {}); }, 150);
 });
+
+/* ---------- Tiles: 2.5D depth on hover (eased toward the cursor every frame; no bounce) ---------- */
+if (matchMedia("(hover:hover) and (pointer:fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  document.querySelectorAll(".tile").forEach(t => {
+    let tx = 0, ty = 0, lift = 0, gx = 0, gy = 0, gl = 0, raf = 0;
+    const step = () => {
+      tx += (gx - tx) * .07; ty += (gy - ty) * .07; lift += (gl - lift) * .06;
+      t.style.setProperty("--tx", tx.toFixed(4)); t.style.setProperty("--ty", ty.toFixed(4)); t.style.setProperty("--lift", lift.toFixed(4));
+      if (Math.abs(gx - tx) + Math.abs(gy - ty) + Math.abs(gl - lift) > .002) raf = requestAnimationFrame(step);
+      else { raf = 0; if (!gl) t.classList.remove("depth"); }
+    };
+    const go = () => { if (!raf) raf = requestAnimationFrame(step); };
+    t.addEventListener("pointerenter", () => { t.classList.add("depth"); gl = 1; go(); });
+    t.addEventListener("pointermove", e => { const r = t.getBoundingClientRect(); gx = ((e.clientX - r.left) / r.width - .5) * 2; gy = ((e.clientY - r.top) / r.height - .5) * 2; go(); });
+    t.addEventListener("pointerleave", () => { gx = gy = gl = 0; go(); });
+  });
+}
